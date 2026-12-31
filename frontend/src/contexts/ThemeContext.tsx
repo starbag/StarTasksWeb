@@ -16,12 +16,15 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | undefined>();
 
 export function ThemeProvider(props: ParentProps) {
-  const [theme, setTheme] = createSignal<Theme>("miami");
+  const [theme, setTheme] = createSignal<Theme>(
+    (localStorage.getItem("theme") as Theme) ?? "miami"
+  );
 
   createEffect(
     () => theme(),
     (currentTheme) => {
       document.documentElement.dataset.theme = currentTheme;
+      localStorage.setItem("theme", currentTheme);
     }
   );
 
