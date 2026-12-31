@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+ * StarTasks theme system
+ *
+ * Select a theme by setting data-theme on <html> or a top-level app element:
+ *   <html data-theme="miami">
+ *   <html data-theme="dark-steel">
+ *   <html data-theme="bright-sun">
+ *
+ * Tailwind utilities available:
+ *   bg-background, bg-surface, bg-surface-raised, text-foreground,
+ *   text-muted, border-border, text-primary, bg-primary,
+ *   text-accent, bg-accent, ring-focus
+ */
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-surface: var(--app-surface);
+  --color-surface-raised: var(--app-surface-raised);
+  --color-foreground: var(--app-foreground);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+  --color-primary: var(--app-primary);
+  --color-primary-foreground: var(--app-primary-foreground);
+  --color-accent: var(--app-accent);
+  --color-accent-foreground: var(--app-accent-foreground);
+  --color-success: var(--app-success);
+  --color-danger: var(--app-danger);
+  --color-focus: var(--app-focus);
+}
+
+/* Default theme */
+:root,
+[data-theme="miami"] {
+  color-scheme: light;
+
+  --app-background: #fff7f2;
+  --app-surface: #ffffff;
+  --app-surface-raised: #ffede8;
+  --app-foreground: #38233f;
+  --app-muted: #806b82;
+  --app-border: #f0d6df;
+
+  --app-primary: #d9468f;
+  --app-primary-foreground: #ffffff;
+  --app-accent: #f28a45;
+  --app-accent-foreground: #321d35;
+
+  --app-success: #23866b;
+  --app-danger: #d84b62;
+  --app-focus: #a855c8;
+
+  --app-gradient: linear-gradient(135deg, #f6a15b 0%, #e96ba5 52%, #8b5cc7 100%);
+}
+
+/* Dark Steel: cool, restrained blue-gray palette */
+[data-theme="dark-steel"] {
+  color-scheme: dark;
+
+  --app-background: #111820;
+  --app-surface: #19232e;
+  --app-surface-raised: #233140;
+  --app-foreground: #e8eef5;
+  --app-muted: #9aa9b8;
+  --app-border: #344454;
+
+  --app-primary: #79a9d8;
+  --app-primary-foreground: #101923;
+  --app-accent: #a7bdd1;
+  --app-accent-foreground: #14202b;
+
+  --app-success: #65c6a2;
+  --app-danger: #f08080;
+  --app-focus: #8dbcf0;
+
+  --app-gradient: linear-gradient(135deg, #26394b 0%, #40566b 55%, #7890a6 100%);
+}
+
+/* Bright Sun: warm, energetic yellow and sky palette */
+[data-theme="bright-sun"] {
+  color-scheme: light;
+
+  --app-background: #fffbea;
+  --app-surface: #ffffff;
+  --app-surface-raised: #fff2bf;
+  --app-foreground: #332b17;
+  --app-muted: #796b45;
+  --app-border: #eadcae;
+
+  --app-primary: #d69a12;
+  --app-primary-foreground: #241b05;
+  --app-accent: #e97835;
+  --app-accent-foreground: #ffffff;
+
+  --app-success: #43865a;
+  --app-danger: #c94f42;
+  --app-focus: #e6a817;
+
+  --app-gradient: linear-gradient(135deg, #ffe16b 0%, #ffad45 55%, #f47d45 100%);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--app-background);
+    color: var(--app-foreground);
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--app-primary);
+    color: var(--app-primary-foreground);
+  }
+}
+
+/* Optional reusable utilities */
+@utility app-gradient {
+  background-image: var(--app-gradient);
+}
+
+@utility app-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

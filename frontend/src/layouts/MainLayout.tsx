@@ -1,18 +1,18 @@
+import type { ParentProps } from "solid-js";
 import Navigation from "../components/layout/Navigation";
 
-type MainLayoutProps = {
-  children: any;
-};
-
-export default function MainLayout(props: MainLayoutProps) {
+export default function MainLayout(props: ParentProps) {
   return (
-    <div class="min-h-screen">
-      <header class="flex items-center justify-between border-b px-6 py-4">
+    <div 
+        data-theme="dark-steel"
+        class="min-h-screen bg-background text-foreground"
+        >
+      <header class="flex items-center justify-between border-b border-border px-6 py-4">
         <h1 class="text-xl font-bold">StarTasks</h1>
 
         <Navigation
           navClass="flex items-center"
-          linkClass="rounded-lg px-3 py-2 text-sm hover:bg-gray-100"
+          linkClass="rounded-lg px-3 py-2 text-sm hover:bg-surface-raised transition-colors"
         />
       </header>
 
