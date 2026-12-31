@@ -4,7 +4,6 @@ import Navigation from "../components/layout/Navigation";
 export default function MainLayout(props: ParentProps) {
   return (
     <div 
-        data-theme="miami"
         class="min-h-screen bg-background text-foreground"
         >
       <header class="flex items-center justify-between border-b border-border px-6 py-4">
